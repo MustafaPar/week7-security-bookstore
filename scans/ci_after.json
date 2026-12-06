@@ -1,0 +1,893 @@
+{
+ "version": "1.188.0",
+ "results": [
+  {
+   "check_id": "ssc-edfa705d-1581-46b8-a483-50fb14e1faac",
+   "path": "starter\\main.py",
+   "start": {
+    "line": 38,
+    "col": 7,
+    "offset": 1359
+   },
+   "end": {
+    "line": 38,
+    "col": 44,
+    "offset": 1396
+   },
+   "extra": {
+    "metavars": {},
+    "message": "Affected versions of fastapi are vulnerable to Cross-Site Request Forgery (CSRF). Cross-Site Request Forgery is possible on cookie-authenticated FastAPI JSON endpoints because FastAPI would parse JSON bodies even when the Content-Type was non-JSON (e.g. text/plain)—requests that bypass CORS preflight and automatically include the user's cookies, allowing attackers to perform unauthorized actions.",
+    "metadata": {
+     "confidence": "HIGH",
+     "category": "security",
+     "cve": "CVE-2021-32677",
+     "cwe": [
+      "CWE-352: Cross-Site Request Forgery (CSRF)"
+     ],
+     "euvd": "EUVD-2021-0080",
+     "ghsa": "GHSA-8h2j-cgx8-6xv7",
+     "owasp": [
+      "A01:2021 - Broken Access Control",
+      "A01:2025 - Broken Access Control",
+      "A06:2021 - Vulnerable and Outdated Components"
+     ],
+     "publish-date": "2021-06-10T15:43:54Z",
+     "references": [
+      "https://euvd.enisa.europa.eu/vulnerability/EUVD-2021-0080",
+      "https://github.com/advisories/GHSA-8h2j-cgx8-6xv7",
+      "https://nvd.nist.gov/vuln/detail/CVE-2021-32677"
+     ],
+     "release": "ga",
+     "sca-cvss-vectors": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:H/A:N",
+      "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:N/SC:N/SI:N/SA:N"
+     ],
+     "sca-fix-versions": [
+      {
+       "fastapi": "0.65.2"
+      }
+     ],
+     "sca-kind": "reachable",
+     "sca-reachable-if": "you using cookies for authentication",
+     "sca-schema": 20230302,
+     "sca-severity": "HIGH",
+     "sca-vuln-database-identifier": "CVE-2021-32677",
+     "technology": [
+      "python"
+     ],
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "Cross-Site Request Forgery (CSRF)"
+     ],
+     "semgrep.dev": {
+      "rule": {
+       "origin": "custom",
+       "r_id": 209653,
+       "rule_id": "ZqU6yNZ",
+       "rv_id": 1516696,
+       "url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-edfa705d-1581-46b8-a483-50fb14e1faac",
+       "version_id": "7ZTZRPK"
+      }
+     },
+     "source": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-edfa705d-1581-46b8-a483-50fb14e1faac",
+     "semgrep.url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-edfa705d-1581-46b8-a483-50fb14e1faac",
+     "dev.semgrep.actions": []
+    },
+    "severity": "ERROR",
+    "fingerprint": "66b0d402023241a30c75beb2c3d3aa521207ccc33d9b8dfbe92c26bf4ad8bd8822239c4d1585991edc9a66d1420453752b73da6dfe96aa8e2438758ab5c4067b_0",
+    "lines": "app = FastAPI(title=\"Vulnerable Bookstore\")",
+    "is_ignored": false,
+    "sca_info": {
+     "reachability_rule": true,
+     "sca_finding_schema": 20220913,
+     "dependency_match": {
+      "dependency_pattern": {
+       "ecosystem": "pypi",
+       "package": "fastapi",
+       "semver_range": "<0.65.2"
+      },
+      "found_dependency": {
+       "package": "fastapi",
+       "version": "",
+       "ecosystem": "pypi",
+       "allowed_hashes": {},
+       "transitivity": "direct",
+       "lockfile_path": "starter\\requirements.txt",
+       "line_number": 2
+      },
+      "lockfile": "starter\\requirements.txt"
+     },
+     "reachable": true
+    },
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "PRO"
+   }
+  },
+  {
+   "check_id": "python.fastapi.security.wildcard-cors.wildcard-cors",
+   "path": "starter\\main.py",
+   "start": {
+    "line": 43,
+    "col": 19,
+    "offset": 1504
+   },
+   "end": {
+    "line": 43,
+    "col": 24,
+    "offset": 1509
+   },
+   "extra": {
+    "metavars": {
+     "$APP": {
+      "start": {
+       "line": 41,
+       "col": 1,
+       "offset": 1446
+      },
+      "end": {
+       "line": 41,
+       "col": 4,
+       "offset": 1449
+      },
+      "abstract_content": "app",
+      "propagated_value": {
+       "svalue_start": {
+        "line": 38,
+        "col": 7,
+        "offset": 1359
+       },
+       "svalue_end": {
+        "line": 38,
+        "col": 44,
+        "offset": 1396
+       },
+       "svalue_abstract_content": "FastAPI(title\"Vulnerable Bookstore\")"
+      }
+     },
+     "$ORIGIN": {
+      "start": {
+       "line": 43,
+       "col": 19,
+       "offset": 1504
+      },
+      "end": {
+       "line": 43,
+       "col": 24,
+       "offset": 1509
+      },
+      "abstract_content": "[\"*\"]"
+     }
+    },
+    "message": "CORS policy allows any origin (using wildcard '*'). This is insecure and should be avoided.",
+    "metadata": {
+     "cwe": [
+      "CWE-942: Permissive Cross-domain Policy with Untrusted Domains"
+     ],
+     "owasp": [
+      "A05:2021 - Security Misconfiguration",
+      "A02:2025 - Security Misconfiguration"
+     ],
+     "category": "security",
+     "technology": [
+      "python",
+      "fastapi"
+     ],
+     "references": [
+      "https://owasp.org/Top10/A05_2021-Security_Misconfiguration",
+      "https://cwe.mitre.org/data/definitions/942.html"
+     ],
+     "likelihood": "HIGH",
+     "impact": "LOW",
+     "confidence": "MEDIUM",
+     "vulnerability_class": [
+      "Configuration"
+     ],
+     "subcategory": [
+      "vuln"
+     ],
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "source": "https://semgrep.dev/r/python.fastapi.security.wildcard-cors.wildcard-cors",
+     "shortlink": "https://sg.run/KxApY",
+     "semgrep.dev": {
+      "rule": {
+       "origin": "community",
+       "path": "python.fastapi.security.wildcard-cors.wildcard-cors",
+       "r_id": 112311,
+       "rule_id": "lBU4JQ3",
+       "rv_id": 1263413,
+       "url": "https://semgrep.dev/playground/r/A8Tgd1R/python.fastapi.security.wildcard-cors.wildcard-cors",
+       "version_id": "A8Tgd1R"
+      }
+     },
+     "dev.semgrep.actions": [],
+     "semgrep.policy": {
+      "id": 131191,
+      "name": "Global Policy",
+      "slug": "global-policy"
+     },
+     "semgrep.url": "https://semgrep.dev/r/python.fastapi.security.wildcard-cors.wildcard-cors",
+     "semgrep.ruleset": "default",
+     "semgrep.ruleset_id": 3471
+    },
+    "severity": "WARNING",
+    "fingerprint": "da69c323c614912a6cf09c537132ed392f4aed565b621dd88fc1e915d1c5819e63fbbdf5c62bcbdd8d18658e811b79b4ebc6f7c69c3caa35ce8f363791cc2051_0",
+    "lines": "    allow_origins=[\"*\"],",
+    "is_ignored": false,
+    "validation_state": "NO_VALIDATOR",
+    "dataflow_trace": {
+     "taint_source": [
+      "CliLoc",
+      [
+       {
+        "path": "starter\\main.py",
+        "start": {
+         "line": 43,
+         "col": 19,
+         "offset": 1504
+        },
+        "end": {
+         "line": 43,
+         "col": 24,
+         "offset": 1509
+        }
+       },
+       "[\"*\"]"
+      ]
+     ],
+     "intermediate_vars": [],
+     "taint_sink": [
+      "CliLoc",
+      [
+       {
+        "path": "starter\\main.py",
+        "start": {
+         "line": 43,
+         "col": 19,
+         "offset": 1504
+        },
+        "end": {
+         "line": 43,
+         "col": 24,
+         "offset": 1509
+        }
+       },
+       "[\"*\"]"
+      ]
+     ]
+    },
+    "engine_kind": "PRO"
+   }
+  },
+  {
+   "check_id": "ssc-0c9b14bd-89cc-46c8-b37d-f2a32c440c10",
+   "path": "starter\\requirements.txt",
+   "start": {
+    "line": 3,
+    "col": 1,
+    "offset": 0
+   },
+   "end": {
+    "line": 3,
+    "col": 1,
+    "offset": 0
+   },
+   "extra": {
+    "metavars": {},
+    "message": "Affected versions of uvicorn are vulnerable to Improper Control of Generation of Code ('Code Injection') / Improper Encoding or Escaping of Output. The request logger of uvicorn is vulnerable to ANSI escape sequence injection. Because uvicorn unquotes percent-encoded paths before logging, an attacker can include ANSI control sequences in a crafted URL to inject terminal commands into console output or log files, allowing them to corrupt log integrity or manipulate terminals displaying those logs.",
+    "metadata": {
+     "confidence": "HIGH",
+     "category": "security",
+     "cve": "CVE-2020-7694",
+     "cwe": [
+      "CWE-116: Improper Encoding or Escaping of Output",
+      "CWE-94: Improper Control of Generation of Code ('Code Injection')"
+     ],
+     "euvd": "EUVD-2020-0232",
+     "ghsa": "GHSA-33c7-2mpw-hg34",
+     "owasp": [
+      "A03:2021 - Injection",
+      "A05:2025 - Injection",
+      "A06:2021 - Vulnerable and Outdated Components"
+     ],
+     "publish-date": "2020-07-29T18:07:16Z",
+     "references": [
+      "https://euvd.enisa.europa.eu/vulnerability/EUVD-2020-0232",
+      "https://github.com/advisories/GHSA-33c7-2mpw-hg34",
+      "https://nvd.nist.gov/vuln/detail/CVE-2020-7694"
+     ],
+     "release": "ga",
+     "sca-cvss-vectors": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+     ],
+     "sca-fix-versions": [
+      {
+       "uvicorn": "0.11.7"
+      }
+     ],
+     "sca-kind": "upgrade-only",
+     "sca-schema": 20230302,
+     "sca-severity": "HIGH",
+     "sca-vuln-database-identifier": "CVE-2020-7694",
+     "technology": [
+      "python"
+     ],
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "Code Injection",
+      "Improper Encoding"
+     ],
+     "semgrep.dev": {
+      "rule": {
+       "r_id": 207144,
+       "rv_id": 1513483,
+       "rule_id": "BYUxv2Z",
+       "version_id": "l4TonnZ",
+       "url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-0c9b14bd-89cc-46c8-b37d-f2a32c440c10",
+       "origin": "custom"
+      }
+     },
+     "source": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-0c9b14bd-89cc-46c8-b37d-f2a32c440c10",
+     "semgrep.url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-0c9b14bd-89cc-46c8-b37d-f2a32c440c10",
+     "dev.semgrep.actions": []
+    },
+    "severity": "ERROR",
+    "fingerprint": "849af10a1dd94f8138cde9884774855ea4a61d1b5a1a191bf4df58e3a02076c3bdc41326e8d349e5bf881705a4928f61fbe63501964eb841af291f22a8115764_0",
+    "lines": "uvicorn",
+    "is_ignored": false,
+    "sca_info": {
+     "reachability_rule": false,
+     "sca_finding_schema": 20220913,
+     "dependency_match": {
+      "dependency_pattern": {
+       "ecosystem": "pypi",
+       "package": "uvicorn",
+       "semver_range": "<0.11.7"
+      },
+      "found_dependency": {
+       "package": "uvicorn",
+       "version": "",
+       "ecosystem": "pypi",
+       "allowed_hashes": {},
+       "transitivity": "direct",
+       "lockfile_path": "starter\\requirements.txt",
+       "line_number": 3
+      },
+      "lockfile": "starter\\requirements.txt"
+     },
+     "reachable": false
+    },
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "ssc-68ef7b71-e774-4635-9114-4ff65b57faf7",
+   "path": "starter\\requirements.txt",
+   "start": {
+    "line": 3,
+    "col": 1,
+    "offset": 0
+   },
+   "end": {
+    "line": 3,
+    "col": 1,
+    "offset": 0
+   },
+   "extra": {
+    "metavars": {},
+    "message": "Affected versions of uvicorn are vulnerable to Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection'). Unescaped CRLF sequences in Uvicorn's HTTP header values allow attackers to perform HTTP response splitting. If untrusted input is used to construct a header value containing CRLFs, an attacker can inject arbitrary headers or even craft a fake response body.",
+    "metadata": {
+     "confidence": "HIGH",
+     "category": "security",
+     "cve": "CVE-2020-7695",
+     "cwe": [
+      "CWE-74: Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection')"
+     ],
+     "euvd": "EUVD-2020-0233",
+     "ghsa": "GHSA-f97h-2pfx-f59f",
+     "owasp": [
+      "A03:2021 - Injection",
+      "A05:2025 - Injection",
+      "A06:2021 - Vulnerable and Outdated Components"
+     ],
+     "publish-date": "2020-07-29T18:07:20Z",
+     "references": [
+      "https://euvd.enisa.europa.eu/vulnerability/EUVD-2020-0233",
+      "https://github.com/advisories/GHSA-f97h-2pfx-f59f",
+      "https://nvd.nist.gov/vuln/detail/CVE-2020-7695"
+     ],
+     "release": "ga",
+     "sca-cvss-vectors": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+     ],
+     "sca-fix-versions": [
+      {
+       "uvicorn": "0.11.7"
+      }
+     ],
+     "sca-kind": "upgrade-only",
+     "sca-reachable-if": "you are running the Uvicorn server from the CLI",
+     "sca-schema": 20230302,
+     "sca-severity": "HIGH",
+     "sca-vuln-database-identifier": "CVE-2020-7695",
+     "technology": [
+      "python"
+     ],
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "Other"
+     ],
+     "semgrep.dev": {
+      "rule": {
+       "r_id": 206887,
+       "rv_id": 1518267,
+       "rule_id": "8GU4nZe",
+       "version_id": "ExTvx1p",
+       "url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-68ef7b71-e774-4635-9114-4ff65b57faf7",
+       "origin": "custom"
+      }
+     },
+     "source": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-68ef7b71-e774-4635-9114-4ff65b57faf7",
+     "semgrep.url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-68ef7b71-e774-4635-9114-4ff65b57faf7",
+     "dev.semgrep.actions": []
+    },
+    "severity": "ERROR",
+    "fingerprint": "9363a2491f462f4e925a8de8333c02d820a81486b66d9ac296f91de5b84b5395f05c3bb8a7e288acca71e028eb5822e849bc41a4edec05588a29d862e849a5e2_0",
+    "lines": "uvicorn",
+    "is_ignored": false,
+    "sca_info": {
+     "reachability_rule": false,
+     "sca_finding_schema": 20220913,
+     "dependency_match": {
+      "dependency_pattern": {
+       "ecosystem": "pypi",
+       "package": "uvicorn",
+       "semver_range": "<0.11.7"
+      },
+      "found_dependency": {
+       "package": "uvicorn",
+       "version": "",
+       "ecosystem": "pypi",
+       "allowed_hashes": {},
+       "transitivity": "direct",
+       "lockfile_path": "starter\\requirements.txt",
+       "line_number": 3
+      },
+      "lockfile": "starter\\requirements.txt"
+     },
+     "reachable": false
+    },
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "ssc-f0dfb2fa-853e-467f-b987-91d24355de04",
+   "path": "starter\\requirements.txt",
+   "start": {
+    "line": 3,
+    "col": 1,
+    "offset": 0
+   },
+   "end": {
+    "line": 3,
+    "col": 1,
+    "offset": 0
+   },
+   "extra": {
+    "metavars": {},
+    "message": "Affected versions of uvicorn are vulnerable to Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection'). Unescaped CRLF sequences in Uvicorn's HTTP header values allow attackers to perform HTTP response splitting. If untrusted input is used to construct a header value containing CRLFs, an attacker can inject arbitrary headers or even craft a fake response body.",
+    "metadata": {
+     "confidence": "HIGH",
+     "category": "security",
+     "cve": "CVE-2020-7695",
+     "cwe": [
+      "CWE-74: Improper Neutralization of Special Elements in Output Used by a Downstream Component ('Injection')"
+     ],
+     "euvd": "EUVD-2020-0233",
+     "ghsa": "GHSA-f97h-2pfx-f59f",
+     "owasp": [
+      "A03:2021 - Injection",
+      "A05:2025 - Injection",
+      "A06:2021 - Vulnerable and Outdated Components"
+     ],
+     "publish-date": "2020-07-29T18:07:20Z",
+     "references": [
+      "https://euvd.enisa.europa.eu/vulnerability/EUVD-2020-0233",
+      "https://github.com/advisories/GHSA-f97h-2pfx-f59f",
+      "https://nvd.nist.gov/vuln/detail/CVE-2020-7695"
+     ],
+     "release": "ga",
+     "sca-cvss-vectors": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N"
+     ],
+     "sca-fix-versions": [
+      {
+       "uvicorn": "0.11.7"
+      }
+     ],
+     "sca-kind": "reachable",
+     "sca-schema": 20230302,
+     "sca-severity": "HIGH",
+     "sca-vuln-database-identifier": "CVE-2020-7695",
+     "technology": [
+      "python"
+     ],
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "Other"
+     ],
+     "semgrep.dev": {
+      "rule": {
+       "r_id": 206886,
+       "rv_id": 1518266,
+       "rule_id": "L1U7B3Y",
+       "version_id": "nWTJLnO",
+       "url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-f0dfb2fa-853e-467f-b987-91d24355de04",
+       "origin": "custom"
+      }
+     },
+     "source": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-f0dfb2fa-853e-467f-b987-91d24355de04",
+     "semgrep.url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-f0dfb2fa-853e-467f-b987-91d24355de04",
+     "dev.semgrep.actions": []
+    },
+    "severity": "ERROR",
+    "fingerprint": "2ce1280d6baa6cb1bbc535bad124c41543de030a3c9f737046364bdc44e5563bd0aa50e0846eed04356d3b223573c5b2b9e2d138365e02bc87aa54eb5e86dbe1_0",
+    "lines": "uvicorn",
+    "is_ignored": false,
+    "sca_info": {
+     "reachability_rule": true,
+     "sca_finding_schema": 20220913,
+     "dependency_match": {
+      "dependency_pattern": {
+       "ecosystem": "pypi",
+       "package": "uvicorn",
+       "semver_range": "<0.11.7"
+      },
+      "found_dependency": {
+       "package": "uvicorn",
+       "version": "",
+       "ecosystem": "pypi",
+       "allowed_hashes": {},
+       "transitivity": "direct",
+       "lockfile_path": "starter\\requirements.txt",
+       "line_number": 3
+      },
+      "lockfile": "starter\\requirements.txt"
+     },
+     "reachable": false
+    },
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "ssc-cff7c082-f8f5-405c-b2b0-da6cbf12a334",
+   "path": "starter\\requirements.txt",
+   "start": {
+    "line": 4,
+    "col": 1,
+    "offset": 0
+   },
+   "end": {
+    "line": 4,
+    "col": 1,
+    "offset": 0
+   },
+   "extra": {
+    "metavars": {},
+    "message": "Affected versions of httpx are vulnerable to Improper Input Validation. `httpx.URL().copy_with` does not properly copy its source URL, nullifying any checks done on said URL for security or correctness. This leads to improper input validation in `httpx.Client`, .... This can lead to security issues such as Server-Side Request Forgery and Authentication Bypass.",
+    "metadata": {
+     "confidence": "HIGH",
+     "category": "security",
+     "cve": "CVE-2021-41945",
+     "cwe": [
+      "CWE-20: Improper Input Validation"
+     ],
+     "euvd": "EUVD-2022-0122",
+     "ghsa": "GHSA-h8pj-cxx2-jfg2",
+     "owasp": [
+      "A03:2021 - Injection",
+      "A05:2025 - Injection",
+      "A06:2021 - Vulnerable and Outdated Components"
+     ],
+     "publish-date": "2022-04-29T00:00:25Z",
+     "references": [
+      "https://euvd.enisa.europa.eu/vulnerability/EUVD-2022-0122",
+      "https://github.com/advisories/GHSA-h8pj-cxx2-jfg2",
+      "https://nvd.nist.gov/vuln/detail/CVE-2021-41945"
+     ],
+     "release": "ga",
+     "sca-cvss-vectors": [
+      "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N"
+     ],
+     "sca-fix-versions": [
+      {
+       "httpx": "0.23.0"
+      }
+     ],
+     "sca-kind": "reachable",
+     "sca-schema": 20230302,
+     "sca-severity": "CRITICAL",
+     "sca-vuln-database-identifier": "CVE-2021-41945",
+     "technology": [
+      "python"
+     ],
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "Improper Validation"
+     ],
+     "semgrep.dev": {
+      "rule": {
+       "r_id": 95412,
+       "rv_id": 1519358,
+       "rule_id": "r6UykL8",
+       "version_id": "zyTN2J4",
+       "url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-cff7c082-f8f5-405c-b2b0-da6cbf12a334",
+       "origin": "custom"
+      }
+     },
+     "source": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-cff7c082-f8f5-405c-b2b0-da6cbf12a334",
+     "semgrep.url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-cff7c082-f8f5-405c-b2b0-da6cbf12a334",
+     "dev.semgrep.actions": []
+    },
+    "severity": "CRITICAL",
+    "fingerprint": "8e10cd7f22d5dfa16b6963dbfb23079be195f12f15f7c9b21e7e735e6b0de354a78a056d575e3f44d8f1f04bf26dbd9fc7ab6c95cd7ed558d1d3621b0056b61a_0",
+    "lines": "httpx",
+    "is_ignored": false,
+    "sca_info": {
+     "reachability_rule": true,
+     "sca_finding_schema": 20220913,
+     "dependency_match": {
+      "dependency_pattern": {
+       "ecosystem": "pypi",
+       "package": "httpx",
+       "semver_range": "<0.23.0"
+      },
+      "found_dependency": {
+       "package": "httpx",
+       "version": "",
+       "ecosystem": "pypi",
+       "allowed_hashes": {},
+       "transitivity": "direct",
+       "lockfile_path": "starter\\requirements.txt",
+       "line_number": 4
+      },
+      "lockfile": "starter\\requirements.txt"
+     },
+     "reachable": false
+    },
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "ssc-parity-df3c5600c770a07a504549f06a50dac3fc5d4ffa",
+   "path": "starter\\requirements.txt",
+   "start": {
+    "line": 5,
+    "col": 1,
+    "offset": 0
+   },
+   "end": {
+    "line": 5,
+    "col": 1,
+    "offset": 0
+   },
+   "extra": {
+    "metavars": {},
+    "message": "Affected versions of pytest are vulnerable to Creation of Temporary File in Directory with Insecure Permissions.",
+    "metadata": {
+     "confidence": "LOW",
+     "category": "security",
+     "cve": "CVE-2025-71176",
+     "cwe": [
+      "CWE-379: Creation of Temporary File in Directory with Insecure Permissions"
+     ],
+     "euvd": "EUVD-2026-4171",
+     "ghsa": "GHSA-6w46-j5rx-g56g",
+     "owasp": [
+      "A06:2021 - Vulnerable and Outdated Components"
+     ],
+     "publish-date": "2026-01-22T06:30:29Z",
+     "references": [
+      "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-4171",
+      "https://github.com/advisories/GHSA-6w46-j5rx-g56g",
+      "https://nvd.nist.gov/vuln/detail/CVE-2025-71176"
+     ],
+     "release": "ga",
+     "sca-cvss-vectors": [
+      "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:C/C:L/I:L/A:L"
+     ],
+     "sca-fix-versions": [
+      {
+       "pytest": "9.0.3"
+      }
+     ],
+     "sca-kind": "legacy",
+     "sca-schema": 20230302,
+     "sca-severity": "MODERATE",
+     "sca-vuln-database-identifier": "CVE-2025-71176",
+     "technology": [
+      "python"
+     ],
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "Other"
+     ],
+     "semgrep.dev": {
+      "rule": {
+       "r_id": 289807,
+       "rv_id": 1531713,
+       "rule_id": "L1U29ZL",
+       "version_id": "A8T0bQ8",
+       "url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-parity-df3c5600c770a07a504549f06a50dac3fc5d4ffa",
+       "origin": "custom"
+      }
+     },
+     "source": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-parity-df3c5600c770a07a504549f06a50dac3fc5d4ffa",
+     "semgrep.url": "https://semgrep.dev/orgs/-/supply-chain/advisories?q=ssc-parity-df3c5600c770a07a504549f06a50dac3fc5d4ffa",
+     "dev.semgrep.actions": []
+    },
+    "severity": "WARNING",
+    "fingerprint": "80bcd17f09243d95eb11f259baf2d93617ea2d903f51b94bc98a32c2477f2549fb6b6364da1fe946a4f965429c1b60870c32563cfd6547839ef7e5b27259584a_0",
+    "lines": "pytest",
+    "is_ignored": false,
+    "sca_info": {
+     "reachability_rule": false,
+     "sca_finding_schema": 20220913,
+     "dependency_match": {
+      "dependency_pattern": {
+       "ecosystem": "pypi",
+       "package": "pytest",
+       "semver_range": "<9.0.3"
+      },
+      "found_dependency": {
+       "package": "pytest",
+       "version": "",
+       "ecosystem": "pypi",
+       "allowed_hashes": {},
+       "transitivity": "direct",
+       "lockfile_path": "starter\\requirements.txt",
+       "line_number": 5
+      },
+      "lockfile": "starter\\requirements.txt"
+     },
+     "reachable": false
+    },
+    "engine_kind": "OSS"
+   }
+  }
+ ],
+ "errors": [],
+ "paths": {
+  "scanned": [
+   ".gitattributes",
+   ".gitignore",
+   "evidence\\prompt_injection_after.json",
+   "evidence\\prompt_injection_before.json",
+   "evidence\\sqli_live.txt",
+   "evidence\\uv_after.log",
+   "scans\\after.json",
+   "scans\\after.txt",
+   "scans\\baseline.json",
+   "scans\\ci_after.log",
+   "scans\\ci_before.json",
+   "starter\\.env.example",
+   "starter\\main.py",
+   "starter\\README.md",
+   "starter\\requirements.txt",
+   "starter\\static\\index.html",
+   "starter\\test_main.py",
+   "tools\\injection_demo.py"
+  ]
+ },
+ "time": {
+  "rules": [],
+  "rules_parse_time": 3.4493799209594727,
+  "profiling_times": {
+   "config_time": 10.417115211486816,
+   "core_time": 17.07703971862793,
+   "ignores_time": 0.2249617576599121,
+   "total_time": 29.408104181289673
+  },
+  "parsing_time": {
+   "total_time": 0.08366680145263672,
+   "per_file_time": {
+    "mean": 0.00015876053406572432,
+    "std_dev": 2.1120909509496832e-06
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "scanning_time": {
+   "total_time": 0.0,
+   "per_file_time": {
+    "mean": 0.0,
+    "std_dev": 0.0
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "matching_time": {
+   "total_time": 1.9118149280548096,
+   "per_file_and_rule_time": {
+    "mean": 0.0036277323112994483,
+    "std_dev": 0.0003118382900324566
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.3881012124982837,
+    "count_ratio": 0.007590132827324478
+   },
+   "very_slow_rules_on_files": [
+    {
+     "fpath": "starter\\main.py",
+     "rule_id": "python.tars.serverless.web.gdown.serverless-gdown-ssrf.serverless-gdown-ssrf",
+     "time": 0.10660743713378906
+    },
+    {
+     "fpath": "starter\\main.py",
+     "rule_id": "python.lang.hardcoded.headers.hardcoded-basic-token.hardcoded-basic-token",
+     "time": 0.19016695022583008
+    },
+    {
+     "fpath": "starter\\test_main.py",
+     "rule_id": "python.lang.hardcoded.headers.hardcoded-basic-token.hardcoded-basic-token",
+     "time": 0.2111806869506836
+    },
+    {
+     "fpath": "tools\\injection_demo.py",
+     "rule_id": "python.lang.hardcoded.headers.hardcoded-basic-token.hardcoded-basic-token",
+     "time": 0.2340226173400879
+    }
+   ]
+  },
+  "tainting_time": {
+   "total_time": 1.016507625579834,
+   "per_def_and_rule_time": {
+    "mean": 0.00015146887581281984,
+    "std_dev": 3.067544245847473e-07
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_rules_on_defs": []
+  },
+  "fixpoint_timeouts": [],
+  "prefiltering": {
+   "project_level_time": 0.0,
+   "file_level_time": 0.0,
+   "rules_with_project_prefilters_ratio": 0.0,
+   "rules_with_file_prefilters_ratio": 0.0,
+   "rules_selected_ratio": 0.0,
+   "rules_matched_ratio": 0.0
+  },
+  "targets": [],
+  "total_bytes": 0,
+  "max_memory_bytes": 6797609792
+ },
+ "engine_requested": "PRO",
+ "interfile_languages_used": [],
+ "skipped_rules": [],
+ "subprojects": [
+  {
+   "dependency_sources": [
+    "starter\\requirements.txt"
+   ],
+   "resolved": true,
+   "resolved_stats": {
+    "resolution_method": "LockfileParsing",
+    "dependency_count": 5,
+    "ecosystem": "pypi"
+   }
+  }
+ ],
+ "profiling_results": []
+}

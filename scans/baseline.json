@@ -1,0 +1,248 @@
+{
+ "version": "1.188.0",
+ "results": [
+  {
+   "check_id": "python.fastapi.security.wildcard-cors.wildcard-cors",
+   "path": "main.py",
+   "start": {
+    "line": 41,
+    "col": 19,
+    "offset": 1502
+   },
+   "end": {
+    "line": 41,
+    "col": 24,
+    "offset": 1507
+   },
+   "extra": {
+    "message": "CORS policy allows any origin (using wildcard '*'). This is insecure and should be avoided.",
+    "metadata": {
+     "cwe": [
+      "CWE-942: Permissive Cross-domain Policy with Untrusted Domains"
+     ],
+     "owasp": [
+      "A05:2021 - Security Misconfiguration",
+      "A02:2025 - Security Misconfiguration"
+     ],
+     "category": "security",
+     "technology": [
+      "python",
+      "fastapi"
+     ],
+     "references": [
+      "https://owasp.org/Top10/A05_2021-Security_Misconfiguration",
+      "https://cwe.mitre.org/data/definitions/942.html"
+     ],
+     "likelihood": "HIGH",
+     "impact": "LOW",
+     "confidence": "MEDIUM",
+     "vulnerability_class": [
+      "Configuration"
+     ],
+     "subcategory": [
+      "vuln"
+     ],
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "source": "https://semgrep.dev/r/python.fastapi.security.wildcard-cors.wildcard-cors",
+     "shortlink": "https://sg.run/KxApY"
+    },
+    "severity": "WARNING",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+   "path": "main.py",
+   "start": {
+    "line": 102,
+    "col": 16,
+    "offset": 3189
+   },
+   "end": {
+    "line": 102,
+    "col": 35,
+    "offset": 3208
+   },
+   "extra": {
+    "message": "Detected possible formatted SQL query. Use parameterized queries instead.",
+    "metadata": {
+     "owasp": [
+      "A01:2017 - Injection",
+      "A03:2021 - Injection",
+      "A05:2025 - Injection"
+     ],
+     "cwe": [
+      "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+     ],
+     "references": [
+      "https://stackoverflow.com/questions/775296/mysql-parameterized-queries"
+     ],
+     "category": "security",
+     "technology": [
+      "python"
+     ],
+     "cwe2022-top25": true,
+     "cwe2021-top25": true,
+     "subcategory": [
+      "audit"
+     ],
+     "likelihood": "LOW",
+     "impact": "HIGH",
+     "confidence": "LOW",
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "SQL Injection"
+     ],
+     "source": "https://semgrep.dev/r/python.lang.security.audit.formatted-sql-query.formatted-sql-query",
+     "shortlink": "https://sg.run/EkWw"
+    },
+    "severity": "WARNING",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  },
+  {
+   "check_id": "python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+   "path": "main.py",
+   "start": {
+    "line": 102,
+    "col": 16,
+    "offset": 3189
+   },
+   "end": {
+    "line": 102,
+    "col": 35,
+    "offset": 3208
+   },
+   "extra": {
+    "message": "Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order to execute raw query safely, prepared statement should be used. SQLAlchemy provides TextualSQL to easily used prepared statement with named parameters. For complex SQL composition, use SQL Expression Language or Schema Definition Language. In most cases, SQLAlchemy ORM will be a better option.",
+    "metadata": {
+     "cwe": [
+      "CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')"
+     ],
+     "owasp": [
+      "A01:2017 - Injection",
+      "A03:2021 - Injection",
+      "A05:2025 - Injection"
+     ],
+     "references": [
+      "https://docs.sqlalchemy.org/en/14/core/tutorial.html#using-textual-sql",
+      "https://www.tutorialspoint.com/sqlalchemy/sqlalchemy_quick_guide.htm",
+      "https://docs.sqlalchemy.org/en/14/core/tutorial.html#using-more-specific-text-with-table-expression-literal-column-and-expression-column"
+     ],
+     "category": "security",
+     "technology": [
+      "sqlalchemy"
+     ],
+     "cwe2022-top25": true,
+     "cwe2021-top25": true,
+     "subcategory": [
+      "audit"
+     ],
+     "likelihood": "LOW",
+     "impact": "HIGH",
+     "confidence": "LOW",
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "vulnerability_class": [
+      "SQL Injection"
+     ],
+     "source": "https://semgrep.dev/r/python.sqlalchemy.security.sqlalchemy-execute-raw-query.sqlalchemy-execute-raw-query",
+     "shortlink": "https://sg.run/2b1L"
+    },
+    "severity": "ERROR",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  }
+ ],
+ "errors": [],
+ "paths": {
+  "scanned": [
+   "main.py",
+   "README.md",
+   "requirements.txt",
+   "static\\index.html",
+   "test_main.py"
+  ]
+ },
+ "time": {
+  "rules": [],
+  "rules_parse_time": 0.47540950775146484,
+  "profiling_times": {
+   "config_time": 1.8122694492340088,
+   "core_time": 1.3480184078216553,
+   "ignores_time": 0.0017066001892089844,
+   "total_time": 3.1809639930725098
+  },
+  "parsing_time": {
+   "total_time": 0.0227353572845459,
+   "per_file_time": {
+    "mean": 0.0008119770458766395,
+    "std_dev": 8.615565966520614e-06
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "scanning_time": {
+   "total_time": 0.16197896003723145,
+   "per_file_time": {
+    "mean": 0.012459920002863957,
+    "std_dev": 0.0011946538022968155
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "matching_time": {
+   "total_time": 0.11047673225402832,
+   "per_file_and_rule_time": {
+    "mean": 0.003945597580501011,
+    "std_dev": 0.00010785808214353718
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_rules_on_files": []
+  },
+  "tainting_time": {
+   "total_time": 0.0062274932861328125,
+   "per_def_and_rule_time": {
+    "mean": 8.415531467747042e-05,
+    "std_dev": 5.017013049495121e-08
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_rules_on_defs": []
+  },
+  "fixpoint_timeouts": [],
+  "prefiltering": {
+   "project_level_time": 0.0,
+   "file_level_time": 0.0,
+   "rules_with_project_prefilters_ratio": 0.0,
+   "rules_with_file_prefilters_ratio": 0.9904761904761905,
+   "rules_selected_ratio": 0.044897959183673466,
+   "rules_matched_ratio": 0.044897959183673466
+  },
+  "targets": [],
+  "total_bytes": 0,
+  "max_memory_bytes": 749841472
+ },
+ "engine_requested": "OSS",
+ "skipped_rules": [],
+ "profiling_results": []
+}

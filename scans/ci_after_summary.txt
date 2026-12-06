@@ -1,0 +1,8 @@
+supply-chain ssc-edfa705d-1581-46b8-a483-50fb14e1faac                starter/main.py:38 ERROR dep fastapi== reachable=True CVE-2021-32677
+code         wildcard-cors                                           starter/main.py:43 WARNING  
+supply-chain ssc-0c9b14bd-89cc-46c8-b37d-f2a32c440c10                starter/requirements.txt:3 ERROR dep uvicorn== reachable=False CVE-2020-7694
+supply-chain ssc-68ef7b71-e774-4635-9114-4ff65b57faf7                starter/requirements.txt:3 ERROR dep uvicorn== reachable=False CVE-2020-7695
+supply-chain ssc-f0dfb2fa-853e-467f-b987-91d24355de04                starter/requirements.txt:3 ERROR dep uvicorn== reachable=False CVE-2020-7695
+supply-chain ssc-cff7c082-f8f5-405c-b2b0-da6cbf12a334                starter/requirements.txt:4 CRITICAL dep httpx== reachable=False CVE-2021-41945
+supply-chain ssc-parity-df3c5600c770a07a504549f06a50dac3fc5d4ffa     starter/requirements.txt:5 WARNING dep pytest== reachable=False CVE-2025-71176
+total 7

@@ -1,0 +1,15 @@
+supply-chain ssc-edfa705d-1581-46b8-a483-50fb14e1faac                starter/main.py:36 ERROR dep fastapi== reachable=True CVE-2021-32677
+code         wildcard-cors                                           starter/main.py:41 WARNING  
+code         formatted-sql-query                                     starter/main.py:102 WARNING  
+code         sqlalchemy-execute-raw-query                            starter/main.py:102 ERROR  
+code         generic-sql-fastapi                                     starter/main.py:102 CRITICAL  
+supply-chain ssc-0c9b14bd-89cc-46c8-b37d-f2a32c440c10                starter/requirements.txt:4 ERROR dep uvicorn== reachable=False CVE-2020-7694
+supply-chain ssc-68ef7b71-e774-4635-9114-4ff65b57faf7                starter/requirements.txt:4 ERROR dep uvicorn== reachable=False CVE-2020-7695
+supply-chain ssc-f0dfb2fa-853e-467f-b987-91d24355de04                starter/requirements.txt:4 ERROR dep uvicorn== reachable=False CVE-2020-7695
+supply-chain ssc-cff7c082-f8f5-405c-b2b0-da6cbf12a334                starter/requirements.txt:5 CRITICAL dep httpx== reachable=False CVE-2021-41945
+supply-chain ssc-parity-df3c5600c770a07a504549f06a50dac3fc5d4ffa     starter/requirements.txt:6 WARNING dep pytest== reachable=False CVE-2025-71176
+supply-chain ssc-1fced448-7c58-43f0-9d6d-631831509af6                starter/requirements.txt:7 WARNING dep requests==2.25.1 reachable=False CVE-2023-32681
+supply-chain ssc-parity-411c9d2da94d9cb556bdfada95eda9db65cf578d     starter/requirements.txt:7 WARNING dep requests==2.25.1 reachable=False CVE-2024-35195
+supply-chain ssc-parity-a251bb76dece80fc7c946bdc9ef7c3b5c038b8ab     starter/requirements.txt:7 WARNING dep requests==2.25.1 reachable=False CVE-2024-47081
+supply-chain ssc-parity-fff2356a2baa60a17cce497317dac33a9c4b78a3     starter/requirements.txt:7 WARNING dep requests==2.25.1 reachable=False CVE-2026-25645
+total 14

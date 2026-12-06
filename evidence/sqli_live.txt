@@ -1,0 +1,4 @@
+$ curl "http://127.0.0.1:8078/books?q=' OR '1'='1"   # before (3531013)
+[{"id":1,"title":"Python Crash Course","author":"Eric Matthes"},{"id":2,"title":"The Pragmatic Programmer","author":"Hunt & Thomas"},{"id":3,"title":"Clean Code","author":"Robert Martin"}]
+$ curl "http://127.0.0.1:8079/books?q=' OR '1'='1"   # after (bf2178c)
+[]

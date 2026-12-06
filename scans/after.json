@@ -1,0 +1,152 @@
+{
+ "version": "1.188.0",
+ "results": [
+  {
+   "check_id": "python.fastapi.security.wildcard-cors.wildcard-cors",
+   "path": "main.py",
+   "start": {
+    "line": 43,
+    "col": 19,
+    "offset": 1504
+   },
+   "end": {
+    "line": 43,
+    "col": 24,
+    "offset": 1509
+   },
+   "extra": {
+    "message": "CORS policy allows any origin (using wildcard '*'). This is insecure and should be avoided.",
+    "metadata": {
+     "cwe": [
+      "CWE-942: Permissive Cross-domain Policy with Untrusted Domains"
+     ],
+     "owasp": [
+      "A05:2021 - Security Misconfiguration",
+      "A02:2025 - Security Misconfiguration"
+     ],
+     "category": "security",
+     "technology": [
+      "python",
+      "fastapi"
+     ],
+     "references": [
+      "https://owasp.org/Top10/A05_2021-Security_Misconfiguration",
+      "https://cwe.mitre.org/data/definitions/942.html"
+     ],
+     "likelihood": "HIGH",
+     "impact": "LOW",
+     "confidence": "MEDIUM",
+     "vulnerability_class": [
+      "Configuration"
+     ],
+     "subcategory": [
+      "vuln"
+     ],
+     "license": "Semgrep Rules License v1.0. For more details, visit semgrep.dev/legal/rules-license",
+     "source": "https://semgrep.dev/r/python.fastapi.security.wildcard-cors.wildcard-cors",
+     "shortlink": "https://sg.run/KxApY"
+    },
+    "severity": "WARNING",
+    "fingerprint": "requires login",
+    "lines": "requires login",
+    "validation_state": "NO_VALIDATOR",
+    "engine_kind": "OSS"
+   }
+  }
+ ],
+ "errors": [],
+ "paths": {
+  "scanned": [
+   ".env.example",
+   "main.py",
+   "README.md",
+   "requirements.txt",
+   "static\\index.html",
+   "test_main.py"
+  ]
+ },
+ "time": {
+  "rules": [],
+  "rules_parse_time": 0.5793130397796631,
+  "profiling_times": {
+   "config_time": 1.8104054927825928,
+   "core_time": 1.7567145824432373,
+   "ignores_time": 0.0027475357055664062,
+   "total_time": 3.586817979812622
+  },
+  "parsing_time": {
+   "total_time": 0.05106711387634277,
+   "per_file_time": {
+    "mean": 0.0012158836637224469,
+    "std_dev": 2.9579359034868638e-05
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "scanning_time": {
+   "total_time": 0.5277049541473389,
+   "per_file_time": {
+    "mean": 0.03518033027648926,
+    "std_dev": 0.007549466711520835
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_files": []
+  },
+  "matching_time": {
+   "total_time": 0.3878359794616699,
+   "per_file_and_rule_time": {
+    "mean": 0.009234189987182617,
+    "std_dev": 0.0007928753925950464
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.6902143109186563,
+    "count_ratio": 0.047619047619047616
+   },
+   "very_slow_rules_on_files": [
+    {
+     "fpath": "test_main.py",
+     "rule_id": "python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http",
+     "time": 0.12903809547424316
+    },
+    {
+     "fpath": "main.py",
+     "rule_id": "python.lang.security.audit.insecure-transport.requests.request-with-http.request-with-http",
+     "time": 0.13865184783935547
+    }
+   ]
+  },
+  "tainting_time": {
+   "total_time": 0.03681135177612305,
+   "per_def_and_rule_time": {
+    "mean": 0.0002454090118408203,
+    "std_dev": 5.793811763093496e-07
+   },
+   "very_slow_stats": {
+    "time_ratio": 0.0,
+    "count_ratio": 0.0
+   },
+   "very_slow_rules_on_defs": []
+  },
+  "fixpoint_timeouts": [],
+  "prefiltering": {
+   "project_level_time": 0.0,
+   "file_level_time": 0.0,
+   "rules_with_project_prefilters_ratio": 0.0,
+   "rules_with_file_prefilters_ratio": 0.9910485933503836,
+   "rules_selected_ratio": 0.06265984654731457,
+   "rules_matched_ratio": 0.06265984654731457
+  },
+  "targets": [],
+  "total_bytes": 0,
+  "max_memory_bytes": 746971264
+ },
+ "engine_requested": "OSS",
+ "skipped_rules": [],
+ "profiling_results": []
+}

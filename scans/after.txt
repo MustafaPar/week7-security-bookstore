@@ -1,0 +1,14 @@
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                          
+  [36m[22m[24m  main.py[0m
+    ❯❱ python.fastapi.security.wildcard-cors.wildcard-cors
+          [31m[1m[24m❰❰ Blocking ❱❱[0m
+          CORS policy allows any origin (using wildcard '*'). This is insecure and should be avoided.
+          Details: https://sg.run/KxApY                                                              
+                                                                                                     
+           43┆ allow_origins=["*"],
+
