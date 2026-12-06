@@ -1,5 +1,8 @@
+import importlib
+
 from fastapi.testclient import TestClient
 
+import main
 from main import app
 
 client = TestClient(app)
@@ -30,3 +33,17 @@ def test_search_books_rejects_sql_injection():
     r = client.get("/books", params={"q": "' OR '1'='1"})
     assert r.status_code == 200
     assert r.json() == []
+
+
+def test_secrets_are_read_from_environment(monkeypatch):
+    monkeypatch.setenv("BOOKSTORE_API_KEY", "test-api-key")
+    monkeypatch.setenv("BOOKSTORE_ADMIN_TOKEN", "test-admin-token")
+    importlib.reload(main)
+    assert main.API_KEY == "test-api-key"
+    assert main.SECRET_TOKEN == "test-admin-token"
+
+    monkeypatch.delenv("BOOKSTORE_API_KEY")
+    monkeypatch.delenv("BOOKSTORE_ADMIN_TOKEN")
+    importlib.reload(main)
+    assert main.API_KEY is None
+    assert main.SECRET_TOKEN is None
