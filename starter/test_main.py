@@ -22,3 +22,11 @@ def test_add_and_list_reviews():
     r = client.get("/reviews/1")
     assert r.status_code == 200
     assert "Great read" in r.json()
+
+
+def test_search_books_rejects_sql_injection():
+    all_books = client.get("/books").json()
+    assert len(all_books) > 1
+    r = client.get("/books", params={"q": "' OR '1'='1"})
+    assert r.status_code == 200
+    assert r.json() == []
