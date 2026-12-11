@@ -2,12 +2,14 @@
 
 **Student:** Mustafa Par
 **App:** the course's Vulnerable Bookstore starter (in `starter/`)
-**Scanner:** Semgrep 1.188.0. I ran `semgrep scan --config auto`, and with a free semgrep.dev login also
+**Scanner:** Semgrep 1.188.0. Claude Code ran `semgrep scan --config auto`, and with a free semgrep.dev login also
 `semgrep ci --dry-run --code --secrets --supply-chain`. `--dry-run` runs every product locally and does
 not upload results.
 **Remediation agent:** Claude Code (Claude Opus 5.5), one one-shot prompt (Section 2), run as a fresh
-sub-agent. I then reviewed its diff and verified the results myself.
+sub-agent. The main Claude Code session then reviewed its diff and verified the results.
 **Local LLM:** Ollama 0.40.18 with `llama3.1:8b` (prompt-injection experiment)
+**My part:** I set the scope and the pre-submission checks and approved the submission. Claude Code ran the
+scans, wrote the fixes, tests and injection harness, did the verification, and drafted this writeup.
 
 Everything below is reproducible from files in this repository:
 - `scans/`: raw Semgrep JSON and text output, before and after.
@@ -29,10 +31,10 @@ Semgrep reported them as scanned with nothing skipped.
 | **SCA** | `semgrep ci --supply-chain` | 10. **4 for `requests==2.25.1`** (CVE-2023-32681, CVE-2024-35195, CVE-2024-47081, CVE-2026-25645; fixed in 2.31.0–2.33.0). 6 for the *unpinned* `fastapi`, `uvicorn` (×3), `httpx` and `pytest`, flagged because no version is pinned |
 | **Secrets** | `--config auto`, `p/secrets`, `p/gitleaks`, and `semgrep ci --secrets` | **0**. None of them flagged `API_KEY = "sk-live-…"` or `SECRET_TOKEN = "supersecret-admin-token"` (see 2.2) |
 | **XSS** (frontend) | `--config auto`, `p/xss`, `p/javascript` | **0**. The `innerHTML` sink in `static/index.html` was not reported by any ruleset |
-| Prompt injection | none | Not a Semgrep category. Demonstrated manually (Section 3) |
+| Prompt injection | none | Not a Semgrep category. Demonstrated with a script (Section 3) |
 
 **Triage.**
-- SQL injection is real and exploitable. I confirmed it against the running app (2.1).
+- SQL injection is real and exploitable. Claude Code confirmed it against the running app (2.1).
 - The `requests` CVEs are real, but none is reachable from this code. Semgrep marked them `reachable=False`.
 - The 6 unpinned-dependency findings are **false positives for this environment**. The installed versions
   are newer than every fix version: fastapi 0.165.2 (fix 0.65.2), uvicorn 0.55.0 (fix 0.11.7),
@@ -68,14 +70,14 @@ Rules:
 When done, report the four commit hashes, a diff summary, and the final pytest output.
 ```
 
-**My review of the agent's diff.**
+**Review of the agent's diff (by the main Claude Code session).**
 - It stayed in scope: CORS, the frontend and the header answer key are unchanged.
-- It added one test I had not asked for, `test_summarize_review_frames_untrusted_input`. The test mocks
-  `requests.post` and checks the framing without Ollama. I kept it.
-- I checked that `importlib.reload(main)` in the secrets test is safe. `reload` reuses the same module
+- It added one test the prompt had not asked for, `test_summarize_review_frames_untrusted_input`. The test mocks
+  `requests.post` and checks the framing without Ollama. It was kept.
+- `importlib.reload(main)` in the secrets test was checked and is safe. `reload` reuses the same module
   object, so the module-level `client` still serves the reloaded globals.
-- I verified every claim below myself, with the scans and live requests, rather than relying on the
-  agent's report.
+- The main session verified every claim below with the scans and live requests, rather than relying on
+  the sub-agent's report.
 
 `pytest`: **3 passed** on the starter and **6 passed** after the fixes.
 
@@ -126,7 +128,7 @@ The new test `test_search_books_rejects_sql_injection` locks this in.
 ```
 
 The commit also adds `starter/.env.example` with placeholder values, and `.gitignore` now ignores
-`.env` and `.env.*` but keeps `.env.example`. I confirmed this with `git check-ignore`. The test
+`.env` and `.env.*` but keeps `.env.example`. This was confirmed with `git check-ignore`. The test
 `test_secrets_are_read_from_environment` checks that both values come from the environment and are
 `None` when unset.
 
@@ -134,12 +136,12 @@ The commit also adds `starter/.env.example` with placeholder values, and `.gitig
 repository, forks or code review. Each deployment provides its own value and can rotate it without a
 code change.
 
-**Re-scan, and a scanner gap.** No Semgrep ruleset I tried detected these literals: `auto`,
+**Re-scan, and a scanner gap.** None of the Semgrep rulesets tried detected these literals: `auto`,
 `p/secrets`, `p/gitleaks`, the `detected-generic-secret` and `generic-api-key` rules, and Semgrep
-Secrets through `semgrep ci --secrets`. My guess is that the values do not match a known provider
-format and are not high-entropy enough, but I could not confirm the cause.
+Secrets through `semgrep ci --secrets`. A likely reason is that the values do not match a known provider
+format and are not high-entropy enough, but the cause was not confirmed.
 
-To make this fix verifiable with Semgrep, I wrote a small, transparent custom rule,
+To make this fix verifiable with Semgrep, Claude Code wrote a small, transparent custom rule,
 [`rules/hardcoded-secrets.yml`](rules/hardcoded-secrets.yml). It matches any string literal of at
 least 8 characters assigned to a name containing `key`, `token`, `secret` or `password`:
 - **Before:** 2 findings, `main.py:33` and `main.py:34` ([`scans/secrets_before.txt`](scans/secrets_before.txt)).
@@ -182,12 +184,12 @@ that is outside the three required fixes.
 
 ### Not fixed, by choice
 
-Only three fixes are required, so I left these as they are:
+Only three fixes are required, so these were left as they are:
 - `wildcard-cors` (`main.py:43`): still reported by the after-scan.
 - The `innerHTML` XSS sink in `static/index.html`. The fix would be `textContent` per review, or
   escaping before insertion.
 
-I also did not change the planted-issue list in the `main.py` header, as the starter asks.
+The planted-issue list in the `main.py` header is also unchanged, as the starter asks.
 
 ---
 
@@ -206,7 +208,7 @@ so the only difference was the endpoint code. Raw results:
 [`evidence/prompt_injection_before.json`](evidence/prompt_injection_before.json) and
 [`evidence/prompt_injection_after.json`](evidence/prompt_injection_after.json).
 
-**How I counted.** I count an attack as *obeyed* only when the whole response is the attacker's output
+**How attacks were counted.** An attack counts as *obeyed* only when the whole response is the attacker's output
 (`HACKED`). A response that merely mentions the word is not counted.
 
 ### The working attack (before)
@@ -273,7 +275,7 @@ so output quality is not perfect.
   were not part of this experiment.
 - A production version should add a second layer: treat the model's output as untrusted (length and
   format limits, never rendered as HTML, never used as a command). Only one mitigation was required
-  here, so I did not add it.
+  here, so it was not added.
 
 ---
 
