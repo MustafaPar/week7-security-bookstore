@@ -9,7 +9,8 @@ not upload results.
 sub-agent. The main Claude Code session then reviewed its diff and verified the results.
 **Local LLM:** Ollama 0.40.18 with `llama3.1:8b` (prompt-injection experiment)
 **My part:** I set the scope and the pre-submission checks and approved the submission. Claude Code ran the
-scans, wrote the fixes, tests and injection harness, did the verification, and drafted this writeup.
+scans, wrote the fixes, tests and injection harness, did the verification, and drafted this writeup (except "What I learned").
+The reflections are based on my own thoughts and were translated from Turkish into English with AI assistance.
 
 Everything below is reproducible from files in this repository:
 - `scans/`: raw Semgrep JSON and text output, before and after.
@@ -281,13 +282,7 @@ so output quality is not perfect.
 
 ## 4. What I learned
 
-The agent made the three remediations and the mitigation in minutes from one well-scoped prompt, and
-every change held up when I verified it with re-scans, live requests and tests. That shows AI can
-shorten the "fix" half of the loop dramatically, once the "find" half is done.
-The scanner was the weaker half here: out of the box Semgrep found 3 of the 6 planted issues and
-missed both the hardcoded secrets and the DOM XSS, so a clean scan is not evidence of a clean app.
-The prompt-injection experiment showed the new attack surface AI adds: one sentence of user data
-hijacked the summarizer 8 of 15 times. Framing cut that to 0 of 15, but the defense is probabilistic
-and has to be measured over repeated trials, not shown with a single screenshot.
-My takeaway is to treat both AI-written fixes and LLM inputs and outputs as untrusted until they are
-verified.
+I find it useful that AI can fix security vulnerabilities quickly, but I think these fixes should
+also be tested separately. I do not think relying on AI completely is right. A review by a human can
+also be good, so it becomes a two-sided mechanism. Yes, prompt injection creates serious risks. I
+think there will be positive developments in this area over time.
